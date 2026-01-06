@@ -30,12 +30,12 @@ struct NAMMathsProvider
  * @brief Implements a NAM Wavenet model using RTNeural.
  * @note Only supports compile-time API for now.
  */
-template <unsigned int channels, unsigned int samplesPerBuffer, typename Layer1, typename Layer2>
+template <typename Layer1, typename Layer2>
 struct RTWavenet 
 {
-    wavenet::Wavenet_Model<float, channels, Layer1, Layer2> model;
+    wavenet::Wavenet_Model<float, 1, Layer1, Layer2> model;
 
-    void loadModel(std::vector<float> weights) 
+    void init(std::vector<float> weights, size_t samplesPerBuffer) 
     {
         this->model.load_weights(weights);
         this->model.prepare(samplesPerBuffer); // prepare the model for N samples
